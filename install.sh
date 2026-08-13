@@ -5,7 +5,14 @@ set -e
 if [ -n "$ZSH_VERSION" ] || [ "$SHELL" = "/bin/zsh" ] || [ "$SHELL" = "/usr/bin/zsh" ]; then
   SHELL_RC="$HOME/.zshrc"
 elif [ -n "$BASH_VERSION" ] || [ "$SHELL" = "/bin/bash" ]; then
-  SHELL_RC="$HOME/.bash_profile"
+  # Only target .bash_profile if it already exists (typical on macOS).
+  # On Linux/WSL it usually doesn't, and creating it would stop bash from
+  # reading .profile — which is what sources .bashrc on Ubuntu.
+  if [ -f "$HOME/.bash_profile" ]; then
+    SHELL_RC="$HOME/.bash_profile"
+  else
+    SHELL_RC="$HOME/.bashrc"
+  fi
 else
   SHELL_RC="$HOME/.profile"
 fi
@@ -32,7 +39,6 @@ echo "✓ Aliases added to $SHELL_RC"
 
 echo ""
 echo "✅ Done! Open a new terminal or run:"
-echo "   zsh:  source ~/.zshrc"
-echo "   bash: source ~/.bash_profile"
+echo "   source $SHELL_RC"
 echo ""
 echo "   cco → Opus   |   ccs → Sonnet   |   cch → Haiku"
