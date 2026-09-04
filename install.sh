@@ -22,6 +22,7 @@ echo "→ Installing Claude Code aliases into $SHELL_RC..."
 ALIASES=$(cat <<'EOF'
 
 # Claude Code aliases
+alias ccf5='claude --dangerously-skip-permissions --model claude-fable-5'
 alias ccs='claude --dangerously-skip-permissions --model sonnet'
 alias cco='claude --dangerously-skip-permissions --model opus'
 alias cch='claude --dangerously-skip-permissions --model haiku'
@@ -41,4 +42,4 @@ echo ""
 echo "✅ Done! Open a new terminal or run:"
 echo "   source $SHELL_RC"
 echo ""
-echo "   cco → Opus   |   ccs → Sonnet   |   cch → Haiku"
+echo "   ccf5 → Fable 5   |   cco → Opus   |   ccs → Sonnet   |   cch → Haiku"
